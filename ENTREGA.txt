@@ -1,0 +1,42 @@
+NOVASERVICIOS — ENTREGA ACADÉMICA
+25 de noviembre de 2026
+
+PARA ABRIR EL SISTEMA
+1. Ejecutar INICIAR.cmd en esta carpeta.
+2. Consultar entregables/Accesos_privados_NovaServicios.docx.
+3. Ingresar y configurar el autenticador del teléfono con el QR.
+4. Guardar los códigos de recuperación y ensayar el recorrido del manual.
+
+PARA ENTREGAR AL PROFESOR
+- Informe_NovaServicios_sin_portada.docx: agregar la portada personal.
+- Anexos_tecnicos_NovaServicios.docx: requisitos, pruebas y diccionario.
+- Manual_NovaServicios.docx: funcionamiento, instalación y defensa.
+- NovaServicios_codigo_y_documentacion.zip: código, UML y documentos públicos.
+- NovaServicios_repositorio.bundle: historial Git local transportable.
+- Presentación de 13 diapositivas entregada en el chat: abrir el visor y
+  exportar a PowerPoint. Agregar los datos de portada que correspondan.
+
+Los archivos indicados se encuentran en entregables, excepto la presentación,
+que se abre desde el chat. La portada queda a cargo del estudiante.
+
+REPOSITORIO
+La carpeta contiene un repositorio Git local. No está publicado en GitHub.
+Si se requiere URL, publicar el repositorio limpio en la cuenta del estudiante.
+El archivo .bundle también puede abrirse mediante:
+git clone NovaServicios_repositorio.bundle NovaServicios
+
+PRIVADO — NO ADJUNTAR AL PROFESOR NI PUBLICAR
+Accesos_privados_NovaServicios.docx, privado/, db.sqlite3, .local-secret y backups/.
+El ZIP académico y el historial Git excluyen estos archivos.
+Una instalación nueva genera sus propias contraseñas con manage.py demo;
+el Word de accesos corresponde a la copia preparada del Escritorio.
+
+ESTADO VERIFICADO
+42 pruebas automatizadas aprobadas; recorrido funcional en navegador;
+sesión real del depurador; instalación desde repositorio limpio;
+credenciales verificadas sin mostrarlas y respaldo de SQLite íntegro.
+
+ALCANCE
+Demostración local para empresa ficticia. No está desplegada en Internet.
+Se utiliza TOTP con django-otp como alternativa justificada a los proveedores
+recomendados. Chart.js está integrado. Revisar el informe y ensayar la defensa.

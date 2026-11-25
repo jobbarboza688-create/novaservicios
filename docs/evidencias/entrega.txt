@@ -1,0 +1,23 @@
+Verificación de entrega — 25 de noviembre de 2026, America/Costa_Rica
+
+Suite automatizada: 42 casos aprobados; ver resultados.json y test.txt.
+Escritorio: manage.py check sin incidencias; migrate --check correcto.
+Las cuatro contraseñas del Word coinciden con los hashes de las cuentas locales.
+No se activaron dispositivos TOTP en esas cuentas: el propietario debe
+configurarlos con su teléfono durante el primer ingreso.
+Base de demostración: 3 proyectos y 9 actividades.
+Respaldo creado mediante API SQLite; pragma integrity_check devuelve ok.
+Servidor local del Escritorio: GET / redirige a /ingresar/; ingreso responde 200.
+Captura: inicio_escritorio.jpg. Servidor temporal detenido al terminar la revisión.
+
+Copia limpia clonada desde el archivo Git bundle en directorio temporal:
+- Todas las migraciones aplicadas desde una base vacía.
+- Comando demo crea cuatro cuentas y datos ficticios.
+- full_clean de cada registro del dominio pasa.
+- Contraseña seguida de inscripción TOTP permite acceder al dashboard.
+- Reporte CSV responde 200.
+Esta copia temporal tiene contraseñas independientes y no es la copia entregada.
+
+Documentación: páginas renderizadas mediante Word y revisadas visualmente:
+informe 13 páginas, anexos 21, manual 4 y accesos privados 1.
+Presentación: 13 diapositivas editables revisadas visualmente en el visor.
