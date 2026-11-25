@@ -10,3 +10,7 @@ backups/
 *.log
 entregables/*.zip
 entregables/*.bundle
+docker-data/
+ci-source/
+.ci-source.tar
+ci-results/

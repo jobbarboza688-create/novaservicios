@@ -1,0 +1,15 @@
+.git
+.venv
+__pycache__
+*.pyc
+db.sqlite3
+.local-secret
+.env
+privado
+backups
+docker-data
+ci-source
+.ci-source.tar
+ci-results
+entregables
+docs/evidencias
