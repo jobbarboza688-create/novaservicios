@@ -1,7 +1,7 @@
 {
-  "number": 2,
+  "number": 3,
   "result": "SUCCESS",
   "building": false,
-  "duration": 13430,
-  "url": "http://127.0.0.1:8081/job/NovaServicios/2/"
+  "duration": 12860,
+  "url": "http://127.0.0.1:8081/job/NovaServicios/3/"
 }
