@@ -1,0 +1,28 @@
+INTERFAZ VISUAL — 25 de noviembre de 2026
+
+Actualización solicitada: combinar una organización visual inspirada en Miro
+con la navegación por módulos de Odoo. No es una integración con esos servicios.
+
+Cambios:
+- Barra superior ciruela, navegación clara y módulos con colores suaves.
+- Botón de cuadrícula en la esquina superior izquierda: abre todos los módulos.
+- Búsqueda de módulos, compatible con palabras escritas sin acentos.
+- Resumen en tablero con tarjetas de proyectos e indicadores sobre fondo punteado.
+- Botones Tablero y Lista: cambian la presentación de los mismos datos.
+- Enlaces de detalle de cada proyecto hacia su reporte filtrado.
+- Estilo uniforme en listas, formularios y bitácora.
+
+El tablero muestra datos reales del alcance del usuario. No incorpora arrastre,
+edición colaborativa de un lienzo ni funciones de Miro/Odoo no implementadas.
+La autorización y el segundo factor siguen comprobándose en el servidor.
+
+Revisión funcional: cambio Tablero/Lista, apertura del selector, búsqueda de
+Proyectos, navegación a listado y apertura de formulario sin guardar datos.
+Suite de regresión: 42 pruebas aprobadas.
+Captura: docs/evidencias/interfaz_tablero.jpg. Refleja los datos de demostración
+modificados por el propietario durante sus pruebas, sin restablecerlos.
+Las capturas anteriores del informe corresponden a la versión inicial.
+
+Referencias de inspiración:
+https://miro.com/whiteboard/
+https://www.odoo.com/app/project

@@ -138,7 +138,7 @@ test_worker_only_progress (gestion.tests.SistemaTests.test_worker_only_progress)
 test_zero_target (gestion.tests.SistemaTests.test_zero_target) ... ok
 
 ----------------------------------------------------------------------
-Ran 42 tests in 4.915s
+Ran 42 tests in 4.263s
 
 OK
 Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
