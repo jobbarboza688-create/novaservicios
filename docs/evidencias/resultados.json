@@ -1,0 +1,63 @@
+{
+  "fecha": "2026-11-25T11:16:33.336548-06:00",
+  "total": 42,
+  "resultado": "APROBADO",
+  "casos": [
+    "test_account_without_role_denied",
+    "test_activity_period",
+    "test_admin_views_all_modules",
+    "test_anonymous_redirect",
+    "test_area_tampered_report",
+    "test_create_audited",
+    "test_csrf_required",
+    "test_csv_injection_neutralized",
+    "test_date_validation",
+    "test_duplicate_target_rejected",
+    "test_expired_pending_session",
+    "test_export_is_scoped",
+    "test_foreign_key_tampering",
+    "test_full_planning_workflow",
+    "test_inactive_account",
+    "test_invalid_filters_no_crash",
+    "test_invalid_otp_stays_out",
+    "test_login_rate_limit",
+    "test_logout_is_post",
+    "test_manager_area_isolation",
+    "test_manager_cannot_admin_users",
+    "test_negative_budget_rejected",
+    "test_objective_cannot_move_to_short_plan",
+    "test_password_alone_cannot_access",
+    "test_password_starts_enrollment",
+    "test_plan_cannot_exclude_existing_projects",
+    "test_progress_validation",
+    "test_project_period",
+    "test_protected_delete",
+    "test_recovery_consumed_once",
+    "test_reduction_indicator",
+    "test_report_indicator",
+    "test_resource_quantity_positive",
+    "test_self_deactivation_rejected",
+    "test_session_invalidated_by_2fa_reset",
+    "test_stale_measurement",
+    "test_totp_enrollment_and_replay",
+    "test_user_creation_hashed_password",
+    "test_worker_cannot_create_delete",
+    "test_worker_only_assigned_activities",
+    "test_worker_only_progress",
+    "test_zero_target"
+  ],
+  "comprobaciones": [
+    {
+      "command": "manage.py check",
+      "exit_code": 0
+    },
+    {
+      "command": "manage.py makemigrations --check --dry-run",
+      "exit_code": 0
+    },
+    {
+      "command": "manage.py test --verbosity 2",
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+@startuml
+!pragma layout smetana
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide methods
+class Usuario {
+ username: único
+ password: hash
+ is_active: booleano
+}
+class Perfil {
+ rol: administrador o responsable o colaborador
+ area: Area opcional
+}
+class TOTPDevice {
+ key: secreto
+ confirmed: booleano
+ last_t: contador
+}
+class CodigoRecuperacion {
+ digest: SHA256
+ usado: booleano
+}
+class Bitacora {
+ fecha: fecha y hora
+ accion: texto
+ entidad: texto
+ referencia: texto
+}
+class IntentoAcceso {
+ clave: hash de nombre de usuario
+ intentos: entero
+ inicio: fecha y hora
+}
+Usuario "1" -- "0..1" Perfil
+Usuario "1" -- "0..*" TOTPDevice
+Usuario "1" -- "0..*" CodigoRecuperacion
+Usuario "0..1" -- "0..*" Bitacora
+note bottom of Perfil
+Área obligatoria para responsable y colaborador
+Superusuario tiene rol administrador
+end note
+@enduml

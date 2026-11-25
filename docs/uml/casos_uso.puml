@@ -1,0 +1,36 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+actor Usuario
+actor Administrador
+actor "Responsable de área" as Responsable
+actor Colaborador
+Usuario <|-- Administrador
+Usuario <|-- Responsable
+Usuario <|-- Colaborador
+rectangle NovaServicios {
+ usecase "Ingresar con contraseña y 2FA" as Login
+ usecase "Consultar resumen y reportes\nsegún alcance" as Report
+ usecase "Cambiar contraseña" as Password
+ usecase "Gestionar usuarios y roles" as Users
+ usecase "Gestionar áreas, planes\ny catálogo de recursos" as Catalog
+ usecase "Gestionar objetivos, indicadores, metas\ny mediciones de su alcance" as Plan
+ usecase "Gestionar proyectos, actividades\ny asignaciones de su alcance" as Projects
+ usecase "Actualizar avance de\nactividad asignada" as Progress
+ usecase "Consultar bitácora" as Audit
+}
+Usuario -- Login
+Usuario -- Report
+Usuario -- Password
+Administrador -- Users
+Administrador -- Catalog
+Administrador -- Plan
+Administrador -- Projects
+Administrador -- Audit
+Responsable -- Plan
+Responsable -- Projects
+Colaborador -- Progress
+@enduml

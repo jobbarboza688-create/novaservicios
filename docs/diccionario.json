@@ -1,0 +1,520 @@
+[
+  {
+    "model": "Area",
+    "table": "gestion_area",
+    "fields": [
+      [
+        "id",
+        "BigAutoField",
+        "No",
+        "PK automática; MinValueValidator: -9223372036854775808; MaxValueValidator: 9223372036854775807"
+      ],
+      [
+        "nombre",
+        "CharField",
+        "No",
+        "Máximo 180 caracteres"
+      ],
+      [
+        "responsable_id",
+        "ForeignKey",
+        "Sí",
+        "FK → auth_user; PROTECT"
+      ]
+    ],
+    "constraints": []
+  },
+  {
+    "model": "Plan",
+    "table": "gestion_plan",
+    "fields": [
+      [
+        "id",
+        "BigAutoField",
+        "No",
+        "PK automática; MinValueValidator: -9223372036854775808; MaxValueValidator: 9223372036854775807"
+      ],
+      [
+        "nombre",
+        "CharField",
+        "No",
+        "Máximo 180 caracteres"
+      ],
+      [
+        "inicio",
+        "DateField",
+        "No",
+        "—"
+      ],
+      [
+        "fin",
+        "DateField",
+        "No",
+        "—"
+      ],
+      [
+        "descripcion",
+        "TextField",
+        "No",
+        "—"
+      ]
+    ],
+    "constraints": []
+  },
+  {
+    "model": "Objetivo",
+    "table": "gestion_objetivo",
+    "fields": [
+      [
+        "id",
+        "BigAutoField",
+        "No",
+        "PK automática; MinValueValidator: -9223372036854775808; MaxValueValidator: 9223372036854775807"
+      ],
+      [
+        "nombre",
+        "CharField",
+        "No",
+        "Máximo 180 caracteres"
+      ],
+      [
+        "plan_id",
+        "ForeignKey",
+        "No",
+        "FK → gestion_plan; PROTECT"
+      ],
+      [
+        "area_id",
+        "ForeignKey",
+        "No",
+        "FK → gestion_area; PROTECT"
+      ],
+      [
+        "descripcion",
+        "TextField",
+        "No",
+        "—"
+      ]
+    ],
+    "constraints": []
+  },
+  {
+    "model": "Indicador",
+    "table": "gestion_indicador",
+    "fields": [
+      [
+        "id",
+        "BigAutoField",
+        "No",
+        "PK automática; MinValueValidator: -9223372036854775808; MaxValueValidator: 9223372036854775807"
+      ],
+      [
+        "nombre",
+        "CharField",
+        "No",
+        "Máximo 180 caracteres"
+      ],
+      [
+        "objetivo_id",
+        "ForeignKey",
+        "No",
+        "FK → gestion_objetivo; PROTECT"
+      ],
+      [
+        "unidad",
+        "CharField",
+        "No",
+        "Máximo 40 caracteres"
+      ],
+      [
+        "formula",
+        "TextField",
+        "No",
+        "—"
+      ],
+      [
+        "frecuencia",
+        "CharField",
+        "No",
+        "Máximo 20 caracteres; Opciones: mensual, trimestral, anual"
+      ],
+      [
+        "sentido",
+        "CharField",
+        "No",
+        "Máximo 12 caracteres; Opciones: aumentar, reducir"
+      ]
+    ],
+    "constraints": []
+  },
+  {
+    "model": "Meta",
+    "table": "gestion_meta",
+    "fields": [
+      [
+        "id",
+        "BigAutoField",
+        "No",
+        "PK automática; MinValueValidator: -9223372036854775808; MaxValueValidator: 9223372036854775807"
+      ],
+      [
+        "indicador_id",
+        "ForeignKey",
+        "No",
+        "FK → gestion_indicador; PROTECT"
+      ],
+      [
+        "fecha",
+        "DateField",
+        "No",
+        "—"
+      ],
+      [
+        "valor",
+        "DecimalField",
+        "No",
+        "12 dígitos / 2 decimales"
+      ]
+    ],
+    "constraints": [
+      "<UniqueConstraint: fields=('indicador', 'fecha') name='meta_por_fecha'>"
+    ]
+  },
+  {
+    "model": "Medicion",
+    "table": "gestion_medicion",
+    "fields": [
+      [
+        "id",
+        "BigAutoField",
+        "No",
+        "PK automática; MinValueValidator: -9223372036854775808; MaxValueValidator: 9223372036854775807"
+      ],
+      [
+        "indicador_id",
+        "ForeignKey",
+        "No",
+        "FK → gestion_indicador; PROTECT"
+      ],
+      [
+        "fecha",
+        "DateField",
+        "No",
+        "—"
+      ],
+      [
+        "valor",
+        "DecimalField",
+        "No",
+        "12 dígitos / 2 decimales"
+      ],
+      [
+        "observaciones",
+        "TextField",
+        "No",
+        "—"
+      ]
+    ],
+    "constraints": [
+      "<UniqueConstraint: fields=('indicador', 'fecha') name='medicion_por_fecha'>"
+    ]
+  },
+  {
+    "model": "Proyecto",
+    "table": "gestion_proyecto",
+    "fields": [
+      [
+        "id",
+        "BigAutoField",
+        "No",
+        "PK automática; MinValueValidator: -9223372036854775808; MaxValueValidator: 9223372036854775807"
+      ],
+      [
+        "nombre",
+        "CharField",
+        "No",
+        "Máximo 180 caracteres"
+      ],
+      [
+        "inicio",
+        "DateField",
+        "No",
+        "—"
+      ],
+      [
+        "fin",
+        "DateField",
+        "No",
+        "—"
+      ],
+      [
+        "objetivo_id",
+        "ForeignKey",
+        "No",
+        "FK → gestion_objetivo; PROTECT"
+      ],
+      [
+        "responsable_id",
+        "ForeignKey",
+        "No",
+        "FK → auth_user; PROTECT"
+      ],
+      [
+        "presupuesto",
+        "DecimalField",
+        "No",
+        "12 dígitos / 2 decimales; MinValueValidator: 0"
+      ]
+    ],
+    "constraints": []
+  },
+  {
+    "model": "Actividad",
+    "table": "gestion_actividad",
+    "fields": [
+      [
+        "id",
+        "BigAutoField",
+        "No",
+        "PK automática; MinValueValidator: -9223372036854775808; MaxValueValidator: 9223372036854775807"
+      ],
+      [
+        "nombre",
+        "CharField",
+        "No",
+        "Máximo 180 caracteres"
+      ],
+      [
+        "inicio",
+        "DateField",
+        "No",
+        "—"
+      ],
+      [
+        "fin",
+        "DateField",
+        "No",
+        "—"
+      ],
+      [
+        "proyecto_id",
+        "ForeignKey",
+        "No",
+        "FK → gestion_proyecto; PROTECT"
+      ],
+      [
+        "responsable_id",
+        "ForeignKey",
+        "No",
+        "FK → auth_user; PROTECT"
+      ],
+      [
+        "avance",
+        "PositiveSmallIntegerField",
+        "No",
+        "MaxValueValidator: 100; MinValueValidator: 0"
+      ]
+    ],
+    "constraints": []
+  },
+  {
+    "model": "Recurso",
+    "table": "gestion_recurso",
+    "fields": [
+      [
+        "id",
+        "BigAutoField",
+        "No",
+        "PK automática; MinValueValidator: -9223372036854775808; MaxValueValidator: 9223372036854775807"
+      ],
+      [
+        "nombre",
+        "CharField",
+        "No",
+        "Máximo 180 caracteres"
+      ],
+      [
+        "tipo",
+        "CharField",
+        "No",
+        "Máximo 15 caracteres; Opciones: humano, material, financiero"
+      ],
+      [
+        "unidad",
+        "CharField",
+        "No",
+        "Máximo 40 caracteres"
+      ]
+    ],
+    "constraints": []
+  },
+  {
+    "model": "Asignacion",
+    "table": "gestion_asignacion",
+    "fields": [
+      [
+        "id",
+        "BigAutoField",
+        "No",
+        "PK automática; MinValueValidator: -9223372036854775808; MaxValueValidator: 9223372036854775807"
+      ],
+      [
+        "proyecto_id",
+        "ForeignKey",
+        "No",
+        "FK → gestion_proyecto; PROTECT"
+      ],
+      [
+        "recurso_id",
+        "ForeignKey",
+        "No",
+        "FK → gestion_recurso; PROTECT"
+      ],
+      [
+        "cantidad",
+        "DecimalField",
+        "No",
+        "12 dígitos / 2 decimales; MinValueValidator: 0.01"
+      ]
+    ],
+    "constraints": [
+      "<UniqueConstraint: fields=('proyecto', 'recurso') name='recurso_por_proyecto'>"
+    ]
+  },
+  {
+    "model": "Perfil",
+    "table": "gestion_perfil",
+    "fields": [
+      [
+        "id",
+        "BigAutoField",
+        "No",
+        "PK automática; MinValueValidator: -9223372036854775808; MaxValueValidator: 9223372036854775807"
+      ],
+      [
+        "usuario_id",
+        "OneToOneField",
+        "No",
+        "Único; FK → auth_user; CASCADE"
+      ],
+      [
+        "rol",
+        "CharField",
+        "No",
+        "Máximo 20 caracteres; Opciones: administrador, responsable, colaborador"
+      ],
+      [
+        "area_id",
+        "ForeignKey",
+        "Sí",
+        "FK → gestion_area; PROTECT"
+      ]
+    ],
+    "constraints": []
+  },
+  {
+    "model": "Bitacora",
+    "table": "gestion_bitacora",
+    "fields": [
+      [
+        "id",
+        "BigAutoField",
+        "No",
+        "PK automática; MinValueValidator: -9223372036854775808; MaxValueValidator: 9223372036854775807"
+      ],
+      [
+        "fecha",
+        "DateTimeField",
+        "No",
+        "—"
+      ],
+      [
+        "usuario_id",
+        "ForeignKey",
+        "Sí",
+        "FK → auth_user; SET_NULL"
+      ],
+      [
+        "accion",
+        "CharField",
+        "No",
+        "Máximo 40 caracteres"
+      ],
+      [
+        "entidad",
+        "CharField",
+        "No",
+        "Máximo 60 caracteres"
+      ],
+      [
+        "referencia",
+        "CharField",
+        "No",
+        "Máximo 180 caracteres"
+      ]
+    ],
+    "constraints": []
+  },
+  {
+    "model": "IntentoAcceso",
+    "table": "gestion_intentoacceso",
+    "fields": [
+      [
+        "id",
+        "BigAutoField",
+        "No",
+        "PK automática; MinValueValidator: -9223372036854775808; MaxValueValidator: 9223372036854775807"
+      ],
+      [
+        "clave",
+        "CharField",
+        "No",
+        "Único; Máximo 64 caracteres"
+      ],
+      [
+        "intentos",
+        "PositiveIntegerField",
+        "No",
+        "MinValueValidator: 0; MaxValueValidator: 9223372036854775807"
+      ],
+      [
+        "inicio",
+        "DateTimeField",
+        "No",
+        "—"
+      ]
+    ],
+    "constraints": []
+  },
+  {
+    "model": "CodigoRecuperacion",
+    "table": "gestion_codigorecuperacion",
+    "fields": [
+      [
+        "id",
+        "BigAutoField",
+        "No",
+        "PK automática; MinValueValidator: -9223372036854775808; MaxValueValidator: 9223372036854775807"
+      ],
+      [
+        "usuario_id",
+        "ForeignKey",
+        "No",
+        "FK → auth_user; CASCADE"
+      ],
+      [
+        "digest",
+        "CharField",
+        "No",
+        "Máximo 64 caracteres"
+      ],
+      [
+        "usado",
+        "BooleanField",
+        "No",
+        "—"
+      ]
+    ],
+    "constraints": []
+  }
+]

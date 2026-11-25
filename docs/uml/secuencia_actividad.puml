@@ -1,0 +1,28 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+actor Colaborador
+boundary Formulario
+control "Vista y permisos" as Vista
+entity "Actividad y validaciones" as Model
+database "SQLite" as DB
+Colaborador -> Formulario: Editar actividad asignada
+Formulario -> Vista: POST avance con CSRF
+Vista -> Vista: Validar sesión y 2FA
+Vista -> DB: Consultar actividad dentro de su alcance
+alt No asignada o sin permiso
+ Vista --> Formulario: Rechazar 403 o 404
+else Permitida
+ Vista -> Model: Validar avance de 0 a 100
+ alt Inválido
+  Model --> Formulario: Mostrar error sin guardar
+ else Válido
+  group Transacción atómica
+   Model -> DB: Guardar avance
+   Vista -> DB: Registrar operación en bitácora
+  end
+  Vista --> Formulario: Confirmar registro guardado
+ end
+end
+@enduml

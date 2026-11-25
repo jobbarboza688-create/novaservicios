@@ -1,0 +1,145 @@
+Found 42 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: django_otp, messages, staticfiles
+  Apply all migrations: admin, auth, contenttypes, gestion, otp_totp, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying gestion.0001_initial... OK
+  Applying gestion.0002_intentoacceso_bitacora_codigorecuperacion_perfil... OK
+  Applying otp_totp.0001_initial... OK
+  Applying otp_totp.0002_auto_20190420_0723... OK
+  Applying otp_totp.0003_add_timestamps... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+test_account_without_role_denied (gestion.tests.SistemaTests.test_account_without_role_denied) ... Forbidden: /
+ok
+test_activity_period (gestion.tests.SistemaTests.test_activity_period) ... ok
+test_admin_views_all_modules (gestion.tests.SistemaTests.test_admin_views_all_modules) ... ok
+test_anonymous_redirect (gestion.tests.SistemaTests.test_anonymous_redirect) ... ok
+test_area_tampered_report (gestion.tests.SistemaTests.test_area_tampered_report) ... ok
+test_create_audited (gestion.tests.SistemaTests.test_create_audited) ... ok
+test_csrf_required (gestion.tests.SistemaTests.test_csrf_required) ... ok
+test_csv_injection_neutralized (gestion.tests.SistemaTests.test_csv_injection_neutralized) ... ok
+test_date_validation (gestion.tests.SistemaTests.test_date_validation) ... ok
+test_duplicate_target_rejected (gestion.tests.SistemaTests.test_duplicate_target_rejected) ... ok
+test_expired_pending_session (gestion.tests.SistemaTests.test_expired_pending_session) ... ok
+test_export_is_scoped (gestion.tests.SistemaTests.test_export_is_scoped) ... ok
+test_foreign_key_tampering (gestion.tests.SistemaTests.test_foreign_key_tampering) ... ok
+test_full_planning_workflow (gestion.tests.SistemaTests.test_full_planning_workflow) ... ok
+test_inactive_account (gestion.tests.SistemaTests.test_inactive_account) ... ok
+test_invalid_filters_no_crash (gestion.tests.SistemaTests.test_invalid_filters_no_crash) ... ok
+test_invalid_otp_stays_out (gestion.tests.SistemaTests.test_invalid_otp_stays_out) ... ok
+test_login_rate_limit (gestion.tests.SistemaTests.test_login_rate_limit) ... ok
+test_logout_is_post (gestion.tests.SistemaTests.test_logout_is_post) ... Method Not Allowed (GET): /salir/
+ok
+test_manager_area_isolation (gestion.tests.SistemaTests.test_manager_area_isolation) ... Not Found: /gestion/proyectos/2/editar/
+ok
+test_manager_cannot_admin_users (gestion.tests.SistemaTests.test_manager_cannot_admin_users) ... Forbidden (Permission denied): /usuarios/
+Traceback (most recent call last):
+  File "C:\Users\Job\.codex\.chatgpt-projects\g-p-6af4e3256cd88191b1b5d8e2ecb20096\novaservicios\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Job\.codex\.chatgpt-projects\g-p-6af4e3256cd88191b1b5d8e2ecb20096\novaservicios\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Job\.codex\.chatgpt-projects\g-p-6af4e3256cd88191b1b5d8e2ecb20096\novaservicios\.venv\Lib\site-packages\django\views\decorators\debug.py", line 143, in sensitive_post_parameters_wrapper
+    return view(request, *args, **kwargs)
+  File "C:\Users\Job\.codex\.chatgpt-projects\g-p-6af4e3256cd88191b1b5d8e2ecb20096\novaservicios\gestion\views.py", line 161, in usuarios
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+Forbidden (Permission denied): /bitacora/
+Traceback (most recent call last):
+  File "C:\Users\Job\.codex\.chatgpt-projects\g-p-6af4e3256cd88191b1b5d8e2ecb20096\novaservicios\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Job\.codex\.chatgpt-projects\g-p-6af4e3256cd88191b1b5d8e2ecb20096\novaservicios\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Job\.codex\.chatgpt-projects\g-p-6af4e3256cd88191b1b5d8e2ecb20096\novaservicios\gestion\views.py", line 189, in bitacora
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+Forbidden: /admin/
+Forbidden (Permission denied): /gestion/areas/crear/
+Traceback (most recent call last):
+  File "C:\Users\Job\.codex\.chatgpt-projects\g-p-6af4e3256cd88191b1b5d8e2ecb20096\novaservicios\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Job\.codex\.chatgpt-projects\g-p-6af4e3256cd88191b1b5d8e2ecb20096\novaservicios\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Job\.codex\.chatgpt-projects\g-p-6af4e3256cd88191b1b5d8e2ecb20096\novaservicios\gestion\views.py", line 49, in editar
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+Forbidden (Permission denied): /gestion/planes/crear/
+Traceback (most recent call last):
+  File "C:\Users\Job\.codex\.chatgpt-projects\g-p-6af4e3256cd88191b1b5d8e2ecb20096\novaservicios\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Job\.codex\.chatgpt-projects\g-p-6af4e3256cd88191b1b5d8e2ecb20096\novaservicios\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Job\.codex\.chatgpt-projects\g-p-6af4e3256cd88191b1b5d8e2ecb20096\novaservicios\gestion\views.py", line 49, in editar
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+ok
+test_negative_budget_rejected (gestion.tests.SistemaTests.test_negative_budget_rejected) ... ok
+test_objective_cannot_move_to_short_plan (gestion.tests.SistemaTests.test_objective_cannot_move_to_short_plan) ... ok
+test_password_alone_cannot_access (gestion.tests.SistemaTests.test_password_alone_cannot_access) ... ok
+test_password_starts_enrollment (gestion.tests.SistemaTests.test_password_starts_enrollment) ... ok
+test_plan_cannot_exclude_existing_projects (gestion.tests.SistemaTests.test_plan_cannot_exclude_existing_projects) ... ok
+test_progress_validation (gestion.tests.SistemaTests.test_progress_validation) ... ok
+test_project_period (gestion.tests.SistemaTests.test_project_period) ... ok
+test_protected_delete (gestion.tests.SistemaTests.test_protected_delete) ... ok
+test_recovery_consumed_once (gestion.tests.SistemaTests.test_recovery_consumed_once) ... ok
+test_reduction_indicator (gestion.tests.SistemaTests.test_reduction_indicator) ... ok
+test_report_indicator (gestion.tests.SistemaTests.test_report_indicator) ... ok
+test_resource_quantity_positive (gestion.tests.SistemaTests.test_resource_quantity_positive) ... ok
+test_self_deactivation_rejected (gestion.tests.SistemaTests.test_self_deactivation_rejected) ... ok
+test_session_invalidated_by_2fa_reset (gestion.tests.SistemaTests.test_session_invalidated_by_2fa_reset) ... ok
+test_stale_measurement (gestion.tests.SistemaTests.test_stale_measurement) ... ok
+test_totp_enrollment_and_replay (gestion.tests.SistemaTests.test_totp_enrollment_and_replay) ... ok
+test_user_creation_hashed_password (gestion.tests.SistemaTests.test_user_creation_hashed_password) ... ok
+test_worker_cannot_create_delete (gestion.tests.SistemaTests.test_worker_cannot_create_delete) ... Forbidden (Permission denied): /gestion/actividades/crear/
+Traceback (most recent call last):
+  File "C:\Users\Job\.codex\.chatgpt-projects\g-p-6af4e3256cd88191b1b5d8e2ecb20096\novaservicios\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Job\.codex\.chatgpt-projects\g-p-6af4e3256cd88191b1b5d8e2ecb20096\novaservicios\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Job\.codex\.chatgpt-projects\g-p-6af4e3256cd88191b1b5d8e2ecb20096\novaservicios\gestion\views.py", line 49, in editar
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+Forbidden (Permission denied): /gestion/actividades/1/eliminar/
+Traceback (most recent call last):
+  File "C:\Users\Job\.codex\.chatgpt-projects\g-p-6af4e3256cd88191b1b5d8e2ecb20096\novaservicios\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Job\.codex\.chatgpt-projects\g-p-6af4e3256cd88191b1b5d8e2ecb20096\novaservicios\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Job\.codex\.chatgpt-projects\g-p-6af4e3256cd88191b1b5d8e2ecb20096\novaservicios\gestion\views.py", line 63, in eliminar
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+ok
+test_worker_only_assigned_activities (gestion.tests.SistemaTests.test_worker_only_assigned_activities) ... Not Found: /gestion/actividades/2/editar/
+ok
+test_worker_only_progress (gestion.tests.SistemaTests.test_worker_only_progress) ... ok
+test_zero_target (gestion.tests.SistemaTests.test_zero_target) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 4.269s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+

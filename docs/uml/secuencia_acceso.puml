@@ -1,0 +1,34 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+actor Usuario
+boundary "Formulario web" as Web
+control "Autenticación" as Auth
+database "Base de datos" as DB
+participant "django otp" as OTP
+Usuario -> Web: Usuario y contraseña
+Web -> Auth: POST ingresar con CSRF
+Auth -> DB: Consultar intentos y usuario
+alt Credenciales inválidas o límite alcanzado
+ Auth --> Web: Rechazar acceso
+else Credenciales válidas
+ Auth -> DB: Obtener o crear dispositivo TOTP
+ Auth --> Web: Sesión pendiente de 5 minutos
+ opt Primer ingreso
+  Web --> Usuario: QR para configurar autenticador
+ end
+ Usuario -> Web: Código de seis dígitos
+ Web -> Auth: POST verificar con CSRF
+ Auth -> OTP: Verificar token y evitar repetición
+ OTP -> DB: Actualizar contador temporal
+ alt Código aceptado
+  Auth -> DB: Registrar acceso en bitácora
+  Auth --> Web: Sesión autenticada y verificada
+  Web --> Usuario: Mostrar resumen permitido
+ else Código inválido
+  Auth -> DB: Registrar intento rechazado
+  Auth --> Web: Mantener acceso bloqueado
+ end
+end
+@enduml
