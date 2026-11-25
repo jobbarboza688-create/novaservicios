@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+.local-secret
+.env
+privado/
+entregables/Accesos*
+backups/
+*.log
+entregables/*.zip
+entregables/*.bundle
