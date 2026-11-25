@@ -8,6 +8,7 @@ PARA ABRIR EL SISTEMA
 4. Guardar los códigos de recuperación y ensayar el recorrido del manual.
 
 PARA ENTREGAR AL PROFESOR
+- Guia_pruebas_Docker_Jenkins.docx: ejecución en contenedores y pruebas automatizadas con Jenkins.
 - Informe_NovaServicios_sin_portada.docx: agregar la portada personal.
 - Anexos_tecnicos_NovaServicios.docx: requisitos, pruebas y diccionario.
 - Manual_NovaServicios.docx: funcionamiento, instalación y defensa.
@@ -27,6 +28,7 @@ git clone NovaServicios_repositorio.bundle NovaServicios
 
 PRIVADO — NO ADJUNTAR AL PROFESOR NI PUBLICAR
 Accesos_privados_NovaServicios.docx, privado/, db.sqlite3, .local-secret y backups/.
+También Accesos_Jenkins_privados.docx y docker-data/ son privados.
 El ZIP académico y el historial Git excluyen estos archivos.
 Una instalación nueva genera sus propias contraseñas con manage.py demo;
 el Word de accesos corresponde a la copia preparada del Escritorio.

@@ -1,0 +1,67 @@
+Started by user admin_ci
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/NovaServicios
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 15 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Obtener código limpio)
+[Pipeline] deleteDir
+[Pipeline] sh
++ cp -R /opt/novaservicios-source/. .
+[Pipeline] sh
++ test -f manage.py
++ test ! -f db.sqlite3
++ test ! -d privado
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Preparar Python)
+[Pipeline] sh
++ python3 -m venv .venv
+[Pipeline] sh
++ .venv/bin/python -m pip install -r requirements.txt
+Collecting Django==5.2.19 (from -r requirements.txt (line 1))
+  Downloading django-5.2.19-py3-none-any.whl.metadata (4.1 kB)
+Collecting django-otp==1.7.5 (from -r requirements.txt (line 2))
+  Downloading django_otp-1.7.5-py3-none-any.whl.metadata (6.9 kB)
+Collecting qrcode==8.2 (from -r requirements.txt (line 3))
+  Downloading qrcode-8.2-py3-none-any.whl.metadata (17 kB)
+Collecting asgiref>=3.8.1 (from Django==5.2.19->-r requirements.txt (line 1))
+  Downloading asgiref-3.13.0-py3-none-any.whl.metadata (12 kB)
+Collecting sqlparse>=0.3.1 (from Django==5.2.19->-r requirements.txt (line 1))
+  Downloading sqlparse-0.6.1-py3-none-any.whl.metadata (6.9 kB)
+Downloading django-5.2.19-py3-none-any.whl (8.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.3/8.3 MB 12.0 MB/s eta 0:00:00
+Downloading django_otp-1.7.5-py3-none-any.whl (73 kB)
+Downloading qrcode-8.2-py3-none-any.whl (45 kB)
+Downloading asgiref-3.13.0-py3-none-any.whl (27 kB)
+Downloading sqlparse-0.6.1-py3-none-any.whl (51 kB)
+Installing collected packages: sqlparse, qrcode, asgiref, Django, django-otp
+
+Successfully installed Django-5.2.19 asgiref-3.13.0 django-otp-1.7.5 qrcode-8.2 sqlparse-0.6.1
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Comprobar y probar)
+[Pipeline] sh
++ .venv/bin/python validar.py
+check OK
+makemigrations OK
+test OK
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] archiveArtifacts
+Archiving artifacts
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

@@ -35,6 +35,25 @@ Administrador: toda la empresa. Responsable: su área. Colaborador: consulta su 
 
 ## Verificación y mantenimiento
 
+## Docker y Jenkins
+
+Con Docker Desktop abierto, ejecuta **DOCKER_INICIAR.cmd** y abre http://127.0.0.1:8766/.
+La primera preparación copia la base local a `docker-data`; desde entonces las dos bases son independientes.
+Para probar dentro del contenedor: `docker compose exec web python manage.py test --verbosity 2`.
+
+Ejecuta **JENKINS_INICIAR.cmd** y abre http://127.0.0.1:8081/.
+Usa la cuenta `admin_ci` y la contraseña de `entregables/Accesos_Jenkins_privados.docx`.
+Abre el trabajo **NovaServicios**, pulsa **Build Now** y revisa **Console Output** y los archivos archivados.
+Jenkins ejecuta configuración, migraciones y 42 pruebas. Su primera ejecución terminó en SUCCESS.
+La guía `entregables/Guia_pruebas_Docker_Jenkins.docx` explica los pasos y la arquitectura.
+
+Jenkins utiliza una exportación del código confirmado en Git; vuelve a ejecutar su iniciador después de cada commit.
+La definición del trabajo se inicializa una vez desde Jenkinsfile; si cambias el pipeline, actualízala también en Configure.
+Las imágenes utilizan etiquetas oficiales y requieren Internet en la primera construcción.
+Para detener sin borrar datos: `docker compose --profile ci stop`.
+
+## Pruebas locales y mantenimiento
+
 Ejecuta **PRUEBAS.cmd** para comprobar el sistema. Para regenerar los registros:
 
 ```powershell

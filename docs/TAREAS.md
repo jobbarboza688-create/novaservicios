@@ -1,6 +1,9 @@
 # Seguimiento del proyecto
 
 ## Completado
+- Docker: imagen web, Compose, datos persistentes separados y 42 pruebas aprobadas.
+- Jenkins: contenedor autenticado, trabajo NovaServicios y primera ejecución SUCCESS.
+- Guía de pruebas Docker/Jenkins y Word privado para su cuenta.
 - Análisis del caso ficticio y requerimientos.
 - Modelos, migraciones, validaciones y relaciones.
 - Usuarios, tres roles y filtrado por área y asignación.
