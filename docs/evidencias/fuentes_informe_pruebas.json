@@ -1,0 +1,10 @@
+{
+  "fecha_documentacion": "2026-11-25",
+  "sha256": {
+    "tests.py": "48a2030169348db207e1c2bafdeab18228b7ef4a54f05dff550dee21ffefa824",
+    "test.txt": "f69327d7c3d26f6bd2403b3fb61be1a31900a49a6d8e5196fc2c0b69c4a041ac",
+    "resultados.json": "5253679401d1dd5131194c4845cc4290f06175e7ba83388b9195a340d67d2f71",
+    "jenkins_resultado.json": "61c368a1266a69fc4f2901190d86b51a65a70b4b15f98671d638458881e8cce4"
+  },
+  "nota": "Evidencias existentes; esta tarea de documentación no se presenta como una ejecución nueva."
+}

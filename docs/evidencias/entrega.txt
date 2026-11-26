@@ -21,3 +21,5 @@ Esta copia temporal tiene contraseñas independientes y no es la copia entregada
 Documentación: páginas renderizadas mediante Word y revisadas visualmente:
 informe 13 páginas, anexos 21, manual 4 y accesos privados 1.
 Presentación: 13 diapositivas editables revisadas visualmente en el visor.
+
+Actualización 25/11/2026: informe principal con citas y referencias APA 7, 14 páginas; Pruebas_modulos_APA7_NovaServicios.docx, 13 páginas. Ambos exportados con Word y revisados visualmente. Catálogo de 42 casos contrastado con test.txt y resultados.json; no se afirma una nueva ejecución. Incluye evidencia de Jenkins 3 y revisión del tablero actual.
