@@ -1,0 +1,44 @@
+{
+  "transcripcion_orador_1": [
+    {
+      "tiempo": "29:25",
+      "indicacion": "Estructura formal del enunciado",
+      "aplicacion": "Se conserva el cuerpo académico y se ordenan las referencias antes de los apéndices."
+    },
+    {
+      "tiempo": "29:40–30:04",
+      "indicacion": "PPT como resumen de alcance, metodología, base de datos, lenguaje y uso real de pruebas",
+      "aplicacion": "Guion de presentación en Apéndice E; no se presenta este Word como un archivo PowerPoint."
+    },
+    {
+      "tiempo": "30:04–30:31",
+      "indicacion": "Software corriendo y validaciones que indicará el profesor",
+      "aplicacion": "Recorrido de demostración y validaciones futuras, sin afirmar que fueron ejecutadas."
+    },
+    {
+      "tiempo": "1:19:08",
+      "indicacion": "Seleccionar unos tres módulos principales y crear pruebas automatizadas",
+      "aplicacion": "Usuarios/2FA, planificación, proyectos/actividades; casos existentes y resultados del 25/11/2026."
+    }
+  ],
+  "guia_apa_paginas": [
+    18,
+    20,
+    23,
+    24,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    45,
+    46,
+    47
+  ],
+  "fuera_de_alcance": "Asistencia, laboratorio y cuestionario; intervenciones de otros oradores.",
+  "fecha_clase": "No consta en el texto; no se infiere fecha de entrega de la expresión de hoy en 8.",
+  "portada": "A cargo del estudiante por instrucción previa; no se inventan autor, docente ni fecha.",
+  "pruebas": "Se documenta la evidencia existente; no se reporta una ejecución nueva."
+}
