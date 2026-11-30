@@ -2,6 +2,14 @@
 
 Proyecto académico individual en Python y Django para una empresa ficticia. Versión local de entrega: 25 de noviembre de 2026. Desarrollo con asistencia de IA.
 
+## Repositorio y documento final
+
+Repositorio privado: https://github.com/jobbarboza688-create/novaservicios
+
+El informe unificado actualizado según las indicaciones del profesor y la guía APA 7 está en `entregables/NovaServicios_Informe_final_APA7.docx`. Incluye los tres módulos principales seleccionados, los 42 casos automatizados, diagramas, evidencias y manuales.
+
+Para compartir el proyecto con el profesor, concede acceso a su cuenta de GitHub. La copia publicada no incluye contraseñas, bases de datos ni claves de la instalación local.
+
 ## Abrir la copia preparada del Escritorio
 
 1. Ejecuta **INICIAR.cmd** y deja abierta su ventana.
