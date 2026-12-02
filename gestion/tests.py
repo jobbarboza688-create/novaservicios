@@ -299,3 +299,115 @@ class SistemaTests(TestCase):
         self.client.post(f'/usuarios/{self.admin.pk}/editar/', {'username': 'admin', 'rol': 'administrador', 'area': ''})
         self.admin.refresh_from_db()
         self.assertTrue(self.admin.is_active)
+    # QuickChart: every external call is replaced by unittest.mock.
+    def quickchart_response(self, mocked):
+        import base64
+        from email.message import Message
+        response = mocked.return_value.__enter__.return_value
+        response.status = 200
+        response.headers = Message()
+        response.headers['Content-Type'] = 'image/png'
+        response.read.return_value = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aWZkAAAAASUVORK5CYII=')
+        return response
+
+    def test_quickchart_success(self):
+        import json
+        from unittest.mock import patch
+        self.verified(self.admin)
+        with patch('gestion.quickchart.urlopen') as remote:
+            self.quickchart_response(remote)
+            response = self.client.get('/reportes/', {'grafico': 'quickchart', 'hasta': '2026-12-31'})
+            self.assertContains(response, 'data:image/png;base64,')
+            self.assertContains(response, 'project-chart')
+            request = remote.call_args.args[0]
+            self.assertEqual(request.full_url, 'https://quickchart.io/chart')
+            self.assertEqual(request.get_method(), 'POST')
+            self.assertEqual(remote.call_args.kwargs['timeout'], 5)
+            payload = json.loads(request.data)
+            self.assertEqual(payload['chart']['type'], 'bar')
+            self.assertEqual(payload['chart']['data']['labels'], ['Proyecto 1', 'Proyecto 2'])
+            self.assertEqual(payload['chart']['data']['datasets'][0]['data'], [12.5, 0])
+            self.assertNotIn(self.project.nombre, request.data.decode())
+            self.assertNotIn('Pruebas-Solo', request.data.decode())
+        self.assertTrue(Bitacora.objects.filter(usuario=self.admin, accion='consultar_quickchart').exists())
+
+    def test_quickchart_timeout(self):
+        from unittest.mock import patch
+        self.verified(self.admin)
+        with patch('gestion.quickchart.urlopen', side_effect=TimeoutError):
+            response = self.client.get('/reportes/?grafico=quickchart&hasta=2026-12-31')
+        self.assertContains(response, 'QuickChart no está disponible')
+        self.assertContains(response, 'project-chart')
+        self.assertContains(response, 'chart.umd.js')
+        self.assertTrue(Bitacora.objects.filter(accion='consultar_quickchart').exists())
+
+    def test_quickchart_invalid_response(self):
+        from unittest.mock import patch
+        from .quickchart import MAX_BYTES
+        self.verified(self.admin)
+        for kind in ['html', 'truncated', 'oversized', 'status']:
+            with self.subTest(kind=kind), patch('gestion.quickchart.urlopen') as remote:
+                reply = self.quickchart_response(remote)
+                if kind == 'html':
+                    reply.headers.replace_header('Content-Type', 'text/html')
+                elif kind == 'truncated':
+                    reply.read.return_value = b'not a PNG'
+                elif kind == 'oversized':
+                    reply.read.return_value = b'x' * (MAX_BYTES + 1)
+                else:
+                    reply.status = 503
+                response = self.client.get('/reportes/?grafico=quickchart&hasta=2026-12-31')
+                self.assertContains(response, 'QuickChart no está disponible')
+                self.assertNotContains(response, 'data:image/png;base64,')
+                self.assertContains(response, 'project-chart')
+
+    def test_quickchart_worker_scope(self):
+        import json
+        from unittest.mock import patch
+        self.verified(self.worker)
+        with patch('gestion.quickchart.urlopen') as remote:
+            self.quickchart_response(remote)
+            response = self.client.get('/reportes/?grafico=quickchart&hasta=2026-12-31')
+            self.assertContains(response, self.project.nombre)
+            self.assertNotContains(response, self.other_project.nombre)
+            payload = json.loads(remote.call_args.args[0].data)
+            self.assertEqual(payload['chart']['data']['labels'], ['Proyecto 1'])
+            self.assertEqual(payload['chart']['data']['datasets'][0]['data'], [25])
+
+    def test_quickchart_invalid_filter_and_empty(self):
+        from unittest.mock import patch
+        self.verified(self.worker)
+        with patch('gestion.quickchart.urlopen') as remote:
+            response = self.client.get('/reportes/', {'grafico': 'quickchart', 'area': self.other_area.pk})
+            self.assertContains(response, 'Revisa el área')
+            response = self.client.get('/reportes/?grafico=quickchart&hasta=2020-01-01')
+            self.assertContains(response, 'Sin proyectos')
+            remote.assert_not_called()
+
+    def test_quickchart_requires_2fa(self):
+        from unittest.mock import patch
+        with patch('gestion.quickchart.urlopen') as remote:
+            self.assertRedirects(self.client.get('/reportes/?grafico=quickchart'), '/ingresar/')
+            self.client.force_login(self.worker)
+            self.assertRedirects(self.client.get('/reportes/?grafico=quickchart'), '/ingresar/')
+            remote.assert_not_called()
+        self.assertFalse(Bitacora.objects.filter(accion='consultar_quickchart').exists())
+
+    def test_quickchart_is_explicit(self):
+        from unittest.mock import patch
+        self.verified(self.admin)
+        with patch('gestion.quickchart.urlopen') as remote:
+            self.assertEqual(self.client.get('/').status_code, 200)
+            self.assertContains(self.client.get('/reportes/'), 'project-chart')
+            self.assertEqual(self.client.get('/reportes/?formato=csv&grafico=quickchart').status_code, 200)
+            remote.assert_not_called()
+
+    def test_quickchart_network_error_and_disabled(self):
+        from unittest.mock import patch
+        from urllib.error import URLError
+        self.verified(self.admin)
+        with patch('gestion.quickchart.urlopen', side_effect=URLError('offline')):
+            self.assertContains(self.client.get('/reportes/?grafico=quickchart&hasta=2026-12-31'), 'QuickChart no está disponible')
+        with self.settings(QUICKCHART_ENABLED=False), patch('gestion.quickchart.urlopen') as remote:
+            self.assertContains(self.client.get('/reportes/?grafico=quickchart&hasta=2026-12-31'), 'QuickChart no está disponible')
+            remote.assert_not_called()

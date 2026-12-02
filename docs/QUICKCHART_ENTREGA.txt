@@ -1,0 +1,79 @@
+QUICKCHART: VERIFICACIÓN Y EVIDENCIAS
+
+Resultado de esta revisión (sin modificar el Word):
+- Llamada real HTTPS POST a https://quickchart.io/chart con un porcentaje ficticio 25: se recibió PNG.
+- manage.py test --verbosity 2, desde la carpeta del proyecto: 50 pruebas, OK, 5,293 s.
+- Docker, contenedor temporal sin red ni volúmenes: 50 pruebas, OK, 3,619 s.
+- manage.py check: sin incidencias. makemigrations --check --dry-run: sin cambios.
+- docker compose config --quiet: correcto. Construcción de la imagen: correcta.
+- Jenkinsfile revisado: ejecuta validar.py y descubre el total dinámicamente. No se ejecutó un build nuevo de Jenkins; no se atribuye SUCCESS a una ejecución nueva.
+- Una primera invocación desde la carpeta superior descubrió 0 pruebas; no se considera una validación. La ejecución correcta desde NovaServicios descubrió y aprobó 50.
+
+ARCHIVOS DEL CAMBIO
+Nuevo: gestion/quickchart.py.
+Modificados: gestion/views.py, gestion/tests.py, config/settings.py, templates/filters.html, templates/reports.html, README.md, docs/ANALISIS.md.
+Este archivo docs/QUICKCHART_ENTREGA.txt documenta entrega y reproducción.
+Sin cambios: Dockerfile, compose.yaml, requirements.txt y Jenkinsfile; la integración utiliza urllib de Python y el Dockerfile ya copia los directorios afectados.
+
+COMANDOS POWERSHELL
+Ejecutar desde C:\Users\Job\Desktop\NovaServicios:
+
+cd C:\Users\Job\Desktop\NovaServicios
+.\.venv\Scripts\python.exe manage.py test --verbosity 2
+.\.venv\Scripts\python.exe manage.py check
+.\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
+
+Prueba aislada en Docker, sin tocar volúmenes ni ejecutar migraciones sobre la base habitual:
+docker compose config --quiet
+docker build -t novaservicios-quickchart-check .
+docker run --rm --network none novaservicios-quickchart-check python manage.py test --verbosity 2
+
+Demostración real en navegador, en una terminal nueva:
+.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8769 --noreload
+Abrir http://127.0.0.1:8769/reportes/, ingresar con 2FA, aplicar un período con proyectos y pulsar Generar con QuickChart.
+La copia Docker que ya esté en ejecución no cambia por construir una imagen de comprobación; la demostración anterior usa el código actualizado desde Python local.
+
+Demostración del respaldo: detener ese servidor con Ctrl+C y ejecutar:
+$env:NOVASERVICIOS_QUICKCHART_ENABLED = '0'
+.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8769 --noreload
+Volver a pulsar Generar con QuickChart. Debe aparecer el aviso con Chart.js local disponible. Es una desactivación controlada, no una caída real observada.
+Al terminar, Ctrl+C y:
+Remove-Item Env:NOVASERVICIOS_QUICKCHART_ENABLED
+
+Jenkins, después de confirmar los archivos del cambio en Git:
+New-Item -ItemType Directory -Force ci-source | Out-Null
+git archive --format=tar --output=.ci-source.tar HEAD
+tar -xf .ci-source.tar -C ci-source
+Estos comandos actualizan solo la fuente de CI y evitan ejecutar preparar_docker.py, que también prepara archivos privados. Con Jenkins ya iniciado, abrir http://127.0.0.1:8081/, trabajo NovaServicios, Build Now y luego Console Output. El número y el resultado de ese build deben tomarse de su ejecución real.
+
+CAPTURAS QUE DEBES TOMAR
+1. Reportes después de Generar con QuickChart: título del gráfico remoto, barras, correspondencia de etiquetas y filtros visibles.
+2. Respaldo controlado: aviso de QuickChart y gráfico local de Chart.js. Identificar la simulación en el título de la evidencia.
+3. Sesión de colaborador: tabla y gráfico con sus proyectos permitidos; comparar con otra área mediante una cuenta autorizada. No mostrar contraseñas, QR ni códigos de recuperación.
+4. Bitácora: evento consultar_quickchart con la fecha real y usuario de la consulta.
+5. Terminal local: Ran 50 tests y OK; conservar también el listado de los ocho test_quickchart_*.
+6. Terminal del contenedor: comando con --network none, Ran 50 tests y OK.
+7. Jenkins, solo después de ejecutar el build: número real, fecha, resultado, consola y artefactos. Las capturas antiguas de 42 pruebas permanecen como evidencia histórica.
+No se tomaron ni inventaron capturas durante esta integración.
+
+TEXTOS EXACTOS PARA EL INFORME
+
+Tabla 2 (añadir fila):
+Herramienta: QuickChart (API de terceros).
+Selección y justificación: Generación remota de gráficos de barras mediante solicitudes HTTPS POST desde Django con urllib. Se transmiten únicamente etiquetas genéricas y porcentajes calculados dentro del alcance autorizado. Chart.js local mantiene la visualización cuando el servicio externo no está disponible (QuickChart, s. f.).
+
+Autenticación local (sustituir el párrafo sobre proveedores y gráficos):
+La autenticación de dos factores se implementa localmente mediante django-otp y códigos TOTP. Auth0, Okta y Firebase se mantienen como alternativas recomendadas en el enunciado; no forman parte de la implementación. El consumo de una API de terceros se incorpora mediante QuickChart para generar gráficos de barras desde el servidor. Esta integración es independiente de la autenticación. Chart.js se conserva como visualización local y respaldo ante fallos del servicio externo (QuickChart, s. f.).
+
+Desarrollo del sistema (añadir):
+El módulo gestion/quickchart.py envía una solicitud HTTPS POST a la API de QuickChart con los porcentajes calculados por el reporte. La consulta reutiliza los filtros y las restricciones de acceso por área y asignación. Para reducir la información transmitida, los nombres de los proyectos se sustituyen por etiquetas genéricas, cuya correspondencia se muestra únicamente en la aplicación. La respuesta PNG se incorpora a la página de reportes sin que el navegador contacte al proveedor. La consulta se registra en la bitácora. Se configura un timeout de cinco segundos por operación de red, sin reintentos; ante errores de conexión o respuestas inválidas, se presenta un aviso y permanece disponible el gráfico local de Chart.js (QuickChart, s. f.).
+
+Pruebas (añadir como actualización, conservando resultados históricos):
+La integración de QuickChart incorpora ocho pruebas automatizadas adicionales mediante unittest.mock. Se comprueban la respuesta satisfactoria, el timeout, las respuestas inválidas, el aislamiento del colaborador, los filtros inválidos y la ausencia de datos, la exigencia del segundo factor, la activación explícita de la consulta y los errores de red o la desactivación controlada. Las llamadas externas se simulan durante estas pruebas, por lo que no dependen de internet. La suite completa contiene 50 casos y finalizó satisfactoriamente tanto en el entorno local como en un contenedor Docker sin acceso a la red. Además, una comprobación independiente contra la API real, con un porcentaje ficticio, recibió una imagen PNG. Esta comprobación de conectividad no constituye una prueba de disponibilidad continua del proveedor ni una nueva ejecución de Jenkins.
+
+Bibliografía (añadir, sin fecha de publicación inventada):
+QuickChart. (s. f.). POST endpoint. https://quickchart.io/documentation/usage/post-endpoint/
+En Word, aplicar cursiva a POST endpoint y sangría francesa a la referencia.
+
+TOTAL DE PRUEBAS
+Consultar Referencias_42_informe.txt: inventario de las 24 apariciones textuales y tabulares en el Word corregido, con indicación de qué actualizar. No sustituir 42 indiscriminadamente en fechas, identificadores CP42, capturas o registros históricos.

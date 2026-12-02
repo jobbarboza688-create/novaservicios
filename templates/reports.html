@@ -1,1 +1,13 @@
-{% extends 'base.html' %}{% block content %}<p class="intro">Filtra los datos y descarga el resultado para revisarlo en una hoja de cálculo.</p>{% include 'filters.html' %}<p class="muted">Los proyectos y actividades se filtran por coincidencia de fechas. El avance es el valor actual registrado, no una reconstrucción histórica.</p>{% include 'report_tables.html' %}{% endblock %}
+{% extends 'base.html' %}{% load static %}{% block content %}<p class="intro">Filtra los datos y descarga el resultado para revisarlo en una hoja de cálculo.</p>{% include 'filters.html' %}<p class="muted">Los proyectos y actividades se filtran por coincidencia de fechas. El avance es el valor actual registrado, no una reconstrucción histórica.</p>{% include 'report_tables.html' %}<section class="panel chart-panel">
+<h2>Avance de proyectos · Chart.js local</h2>
+<p class="muted">Promedio del avance de las actividades visibles. Los proyectos sin actividades se representan con cero; la tabla los identifica expresamente.</p>
+{% if projects %}<div class="chart"><canvas id="project-chart" role="img" aria-label="Avance actual de proyectos; valores disponibles en la tabla."></canvas></div>{% else %}<p>Sin proyectos para generar el gráfico.</p>{% endif %}
+</section>
+{% if quickchart_warning %}<p class="message" role="status">{{ quickchart_warning }}</p>{% endif %}
+{% if quickchart_image %}<section class="panel">
+<h2>Gráfico generado por QuickChart</h2>
+<img src="data:image/png;base64,{{ quickchart_image }}" alt="Gráfico de barras de avance generado por QuickChart" style="max-width:100%;height:auto">
+<p>Correspondencia de las etiquetas del gráfico:</p><ol>{% for row in projects %}<li>Proyecto {{ forloop.counter }}: {{ row.obj.nombre }} — {{ row.avance }} %{% if row.sin_actividades %} (sin actividades){% endif %}</li>{% endfor %}</ol>
+</section>{% endif %}
+{% endblock %}
+{% block scripts %}{{ chart|json_script:'chart-data' }}<script src="{% static 'chart.umd.js' %}"></script><script src="{% static 'dashboard.js' %}?v=2"></script>{% endblock %}

@@ -1,0 +1,103 @@
+INVENTARIO DE REFERENCIAS A 42
+Fuente: NovaServicios_Informe_final_APA7_corregido.docx
+Los números de párrafo y tabla son localizadores de revisión, no páginas. No se modificó el Word.
+
+1. Sistema de planificación estratégica NovaServicios — párrafo 12
+Texto: El Apéndice A reúne los 42 casos automatizados; el Apéndice B contiene los casos de uso, la depuración y el diccionario de datos; el Apéndice C presenta el manual; el Apéndice D explica Docker y Jenkins; el Apéndice E propone el recorrido de exposición y validación en vivo.
+Acción: Actualizar a 50 si describe la suite actual; conservar 42 si se refiere al catálogo/evidencia histórica.
+
+2. Evaluación de tres módulos principales — párrafo 104
+Texto: Se seleccionaron usuarios y autenticación 2FA, planificación estratégica y proyectos con actividades. Estos módulos permiten demostrar el acceso al sistema, la definición de metas y la ejecución del trabajo. La selección sirve para concentrar la exposición; no reduce la suite existente de 42 casos ni añade resultados que no se hayan ejecutado.
+Acción: Actualizar a 50 si describe la suite actual; conservar 42 si se refiere al catálogo/evidencia histórica.
+
+3. Herramientas y reproducción — párrafo 113
+Texto: La ejecución registrada contiene 42 pruebas automatizadas aprobadas. También pasaron la comprobación de configuración y la verificación de que no hay cambios de modelos sin migraciones. La evidencia completa está en docs/evidencias/resultados.json y test.txt. Fecha local de ejecución: 2026-11-25.
+Acción: Actualizar a 50 si describe la suite actual; conservar 42 si se refiere al catálogo/evidencia histórica.
+
+4. Límites de la verificación — párrafo 121
+Texto: Las pruebas automatizadas utilizan la base de pruebas de Django y no alteran los datos de demostración. La revisión visual se realizó en navegador de escritorio; no constituye una certificación de accesibilidad, seguridad o compatibilidad con todos los dispositivos. La cuenta temporal de revisión fue eliminada al concluir el recorrido. El detalle de los 42 casos, la trazabilidad por módulo y la ejecución 3 de Jenkins se presentan en el Apéndice A.
+Acción: Actualizar a 50 si describe la suite actual; conservar 42 si se refiere al catálogo/evidencia histórica.
+
+5. Resultados del sistema — párrafo 123
+Texto: Los resultados documentados incluyen 42 casos automatizados aprobados. Las comprobaciones abarcan reglas de negocio, autenticación, permisos, persistencia y reportes, además de la configuración y la ausencia de cambios de modelos pendientes de migración. El Apéndice A presenta los casos y sus resultados; el Apéndice F reúne las evidencias de la ejecución posterior, sin contabilizar los casos repetidos como pruebas diferentes.
+Acción: Actualizar a 50 si describe la suite actual; conservar 42 si se refiere al catálogo/evidencia histórica.
+
+6. Resultados del sistema — párrafo 125
+Texto: Las evidencias de Docker muestran la ejecución del sistema en contenedores y la aprobación de las 42 pruebas. Los registros de Jenkins documentan ejecuciones con resultado SUCCESS y la conservación de sus resultados. Estas comprobaciones respaldan la reproducibilidad del entorno local; no constituyen pruebas de carga ni acreditan un despliegue de producción. Las capturas y los registros correspondientes se presentan en los apéndices D y F.
+Acción: Conservar como evidencia histórica; añadir por separado la ejecución actual de 50.
+
+7. Pruebas de los módulos y evidencia automatizada — párrafo 149
+Texto: Informe de pruebas y evidencia automatizada para el proyecto académico de planificación estratégica. Se documentan los principales módulos, los pasos reproducibles, los resultados esperados y los resultados registrados. La ejecución del 25 de noviembre de 2026 aprobó 42 casos; Jenkins registró SUCCESS en la ejecución 3. Estos resultados corresponden a los escenarios comprobados y no equivalen a una cobertura del 100 % del código.
+Acción: Conservar como evidencia histórica; añadir por separado la ejecución actual de 50.
+
+8. Método y alcance — tabla 6, fila 4, columna 2
+Texto: Evidencia separada de navegación y presentación. No se suma al total de 42 casos automatizados.
+Acción: ampliar el catálogo o descripción a 50 para la suite actual; conservar 42 en resultados históricos. No sustituir CP42.
+
+9. Catálogo de casos 37 a 42 — párrafo 326
+Texto: Catálogo de casos 37 a 42
+Acción: Actualizar a 50 si describe la suite actual; conservar 42 si se refiere al catálogo/evidencia histórica.
+
+10. CP42 RF01 — párrafo 348
+Texto: CP42 RF01
+Acción: Conservar CP42: identificador del caso, no total; añadir CP43 a CP50 para los nuevos casos.
+
+11. Ejecución automatizada y evidencias — párrafo 353
+Texto: La evidencia local registra la ejecución a las 17:04:19 del 25/11/2026, zona America/Costa_Rica: 42 pruebas en 4,263 segundos, resultado OK. check y makemigrations --check --dry-run también finalizaron con código 0. El dato proviene de los archivos del proyecto, no de la bibliografía externa.
+Acción: Conservar como evidencia histórica; añadir por separado la ejecución actual de 50.
+
+12. Ejecución automatizada y evidencias — párrafo 355
+Texto: Docker Compose permite definir y levantar servicios relacionados desde una configuración común (Docker, s. f.). NovaServicios define la aplicación y Jenkins como servicios. También se registró una ejecución de 42 pruebas dentro del contenedor durante la verificación previa; el registro persistente detallado de los casos se entrega mediante la ejecución local y los artefactos de Jenkins.
+Acción: Actualizar a 50 si describe la suite actual; conservar 42 si se refiere al catálogo/evidencia histórica.
+
+13. Ejecución automatizada y evidencias — tabla 9, fila 2, columna 2
+Texto: Entradas, preparación, acciones y aserciones de los 42 métodos.
+Acción: ampliar el catálogo o descripción a 50 para la suite actual; conservar 42 en resultados históricos. No sustituir CP42.
+
+14. Anexos técnicos y diccionario de datos — párrafo 374
+Texto: Anexos de trazabilidad, casos de uso, evidencia de depuración y diccionario de datos. Los 42 casos automatizados se detallan en el apartado de pruebas.
+Acción: Actualizar a 50 si describe la suite actual; conservar 42 si se refiere al catálogo/evidencia histórica.
+
+15. Cómo consultar las evidencias — párrafo 376
+Texto: Los 42 casos se ejecutaron con Django TestCase en una base temporal. El código de cada caso está en gestion/tests.py; su identificador completo se obtiene anteponiendo test_ al nombre indicado. test.txt conserva el resultado individual y resultados.json registra fecha, cantidad y códigos de salida. “Aprobado” indica que todas las aserciones del caso se cumplieron; no implica ausencia universal de errores.
+Acción: Actualizar a 50 si describe la suite actual; conservar 42 si se refiere al catálogo/evidencia histórica.
+
+16. Pruebas funcionales en navegador — párrafo 397
+Texto: Recorrido manual realizado el 18 de noviembre de 2026 con una cuenta temporal de revisión, eliminada al finalizar. Estas verificaciones complementan las 42 pruebas automatizadas, no se suman a ese conteo.
+Acción: Actualizar a 50 si describe la suite actual; conservar 42 si se refiere al catálogo/evidencia histórica.
+
+17. Ejecutar la suite — párrafo 563
+Texto: Abre PRUEBAS.cmd. Debe finalizar con Ran 42 tests y OK. Algunos mensajes Forbidden, Not Found y Method Not Allowed son esperados: las pruebas verifican que se rechacen accesos no autorizados. El criterio de aprobación es el resultado final, no la ausencia de esos mensajes.
+Acción: Actualizar a 50 si describe la suite actual; conservar 42 si se refiere al catálogo/evidencia histórica.
+
+18. Etapas del proceso — párrafo 583
+Texto: Obtener código limpio copia una exportación del repositorio Git, sin bases ni contraseñas. Preparar Python crea un entorno virtual e instala las dependencias. Comprobar y probar ejecuta validar.py: revisa configuración, migraciones pendientes y los 42 casos. Jenkins conserva los resultados incluso cuando una comprobación falla.
+Acción: Actualizar a 50 si describe la suite actual; conservar 42 si se refiere al catálogo/evidencia histórica.
+
+19. Resultados reales — párrafo 597
+Texto: El 25 de noviembre de 2026 se construyeron e iniciaron los dos contenedores. Docker declaró saludable el servicio web y las 42 pruebas ejecutadas en ese contenedor finalizaron en OK. La ejecución de Jenkins se conserva en docs/evidencias/jenkins_resultado.json y jenkins_consola.txt; consultar esos archivos para su número y resultado exactos.
+Acción: Conservar como evidencia histórica; añadir por separado la ejecución actual de 50.
+
+20. Comandos para la demostración — párrafo 616
+Texto: Para las 42 pruebas y las comprobaciones previas: .venv\Scripts\python.exe validar.py. La ejecución real durante la exposición puede generar un registro nuevo; deberá conservarse junto con la fecha correspondiente.
+Acción: Actualizar a 50 si describe la suite actual; conservar 42 si se refiere al catálogo/evidencia histórica.
+
+21. Apéndice F — párrafo 621
+Texto: La revisión corresponde al código de la rama main en ea30b60; los cambios de esta entrega actualizan documentación y evidencias. Docker ejecutó los 42 casos en 3,652 segundos, con resultado OK. Jenkins n.º 4 finalizó SUCCESS en 16,287 segundos y su artefacto test.txt registra 42 casos en 3,574 segundos. Estos tiempos corresponden a pruebas automatizadas, no a una evaluación de carga o rendimiento del sistema.
+Acción: Conservar como evidencia histórica; añadir por separado la ejecución actual de 50.
+
+22. Apéndice F — párrafo 622
+Texto: Los tres módulos principales evaluados son usuarios y autenticación de dos factores, planificación estratégica, y proyectos con actividades. Se conserva el catálogo de casos y resultados históricos del Apéndice A; esta sección agrega la ejecución actual, sin sumar los casos repetidos como pruebas diferentes. La comprobación manual del navegador tampoco se incluye en el total de 42 pruebas.
+Acción: Conservar como evidencia histórica; añadir por separado la ejecución actual de 50.
+
+23. Apéndice F — párrafo 730
+Texto: Resultado de las 42 pruebas automatizadas
+Acción: Conservar el título de la captura histórica de 42; añadir una figura nueva con la ejecución de 50.
+
+24. Apéndice G — párrafo 749
+Texto: Trazabilidad: las ejecuciones de Jenkins, las pruebas, las capturas y los commits mantienen sus fechas originales. La ejecución Jenkins n.º 4 y las 42 pruebas documentadas corresponden al 30 de noviembre. Las capturas del Apéndice F fueron obtenidas el 30 de noviembre y el 1 de diciembre de 2026.
+Acción: Conservar como evidencia histórica; añadir por separado la ejecución actual de 50.
+
+IMÁGENES Y CONTEOS RELACIONADOS
+Las figuras F24 y F25 corresponden al historial de Jenkins: conservarlas y añadir evidencia nueva. La figura F27 contiene la captura de resultados de 42 pruebas: no retocarla. Cualquier 42 visible dentro de capturas históricas permanece original. Los números de página (por ejemplo, 42) y CP42 no son totales de pruebas.
+La tabla A1 clasifica 8 pruebas de reglas y 34 de integración/función HTTP. Las 8 pruebas nuevas usan el cliente HTTP y mocks: para un resumen actualizado, 8 de reglas y 42 de integración/función HTTP = 50; distinguirlo del desglose histórico. Añadir las descripciones de los 8 casos nuevos y actualizar la matriz de trazabilidad para QuickChart.

@@ -47,3 +47,6 @@ if not DEBUG:
     SECURE_SSL_REDIRECT = True
     ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost').split(',')
 LOGGING = {'version': 1, 'disable_existing_loggers': False, 'handlers': {'console': {'class': 'logging.StreamHandler'}}, 'loggers': {'django.request': {'handlers': ['console'], 'level': 'WARNING', 'propagate': False}}}
+
+# Permite comprobar el respaldo sin depender de una caída real del proveedor.
+QUICKCHART_ENABLED = os.environ.get('NOVASERVICIOS_QUICKCHART_ENABLED', '1') == '1'

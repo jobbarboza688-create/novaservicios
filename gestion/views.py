@@ -1,6 +1,8 @@
 import csv
 from datetime import date
 from decimal import Decimal
+from django.conf import settings
+from .quickchart import bar_chart
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied
@@ -152,6 +154,12 @@ def reportes(request):
             writer.writerow([safe(v) for v in ['Indicador', row['obj'].nombre, row['obj'].objetivo.area, '', row['meta'].valor if row['meta'] else '', row['medicion'].valor if row['medicion'] else '', row['estado']]])
         audit(request.user, 'exportar_reporte')
         return response
+    if request.GET.get('grafico') == 'quickchart':
+        audit(request.user, 'consultar_quickchart', entity='reporte')
+        if not data['error'] and data['projects']:
+            data['quickchart_image'] = bar_chart(data['chart']) if settings.QUICKCHART_ENABLED else None
+            if not data['quickchart_image']:
+                data['quickchart_warning'] = 'QuickChart no está disponible. Puedes consultar el gráfico local de Chart.js.'
     data['title'] = 'Reportes y seguimiento'
     return render(request, 'reports.html', data)
 
