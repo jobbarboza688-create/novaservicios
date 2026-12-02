@@ -4,7 +4,7 @@ Proyecto académico individual en Python y Django para una empresa ficticia.
 
 ## Repositorio y documento final
 
-Repositorio privado: https://github.com/jobbarboza688-create/novaservicios
+Repositorio publico: https://github.com/jobbarboza688-create/novaservicios
 
 
 
