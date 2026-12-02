@@ -1,6 +1,6 @@
 # Análisis y planificación — versión de entrega
 
-Fecha de cierre documental: 25 de noviembre de 2026. La entrega se adelantó por solicitud del estudiante.
+Actualización documental: 1 de diciembre de 2026. La planificación propuesta de cinco semanas se detalla en docs/TAREAS.md y en el Apéndice G del informe; las evidencias conservan sus fechas reales.
 
 ## Problema y objetivo
 
@@ -14,7 +14,7 @@ Requisitos no funcionales: autorización en servidor, integridad de datos, insta
 
 ## Herramientas y decisiones
 
-Python y Django integran modelos, formularios, sesiones y pruebas. SQLite simplifica la demostración. django-otp permite TOTP local sin cuentas externas; la selección se justifica frente a los proveedores recomendados en el enunciado. Chart.js está distribuido localmente. PlantUML genera casos de uso, clases y secuencias. VS Code se utilizó para una sesión interactiva de depuración documentada. Git conserva el historial local; no se afirma publicación en GitHub.
+Python y Django integran modelos, formularios, sesiones y pruebas. SQLite simplifica la demostración. django-otp permite TOTP local sin cuentas externas; la selección se justifica frente a los proveedores recomendados en el enunciado. Chart.js está distribuido localmente. PlantUML genera casos de uso, clases y secuencias. VS Code se utilizó para una sesión interactiva de depuración documentada. Git conserva el historial local y el repositorio privado publicado en GitHub: jobbarboza688-create/novaservicios.
 
 ## Reglas del negocio
 
