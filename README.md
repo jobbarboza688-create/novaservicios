@@ -1,6 +1,6 @@
 # NovaServicios — Planificación estratégica
 
-Proyecto académico individual en Python y Django para una empresa ficticia. Versión local de entrega: 25 de noviembre de 2026. Desarrollo con asistencia de IA.
+Proyecto académico individual en Python y Django para una empresa ficticia. 
 
 ## Repositorio y documento final
 
