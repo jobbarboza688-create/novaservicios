@@ -1,0 +1,197 @@
+{
+  "periodo_capturas": [
+    "2026-11-30",
+    "2026-12-01"
+  ],
+  "zona": "America/Costa_Rica",
+  "codigo_verificado": "ea30b60",
+  "docker": {
+    "pruebas": 42,
+    "segundos": 3.652,
+    "resultado": "OK"
+  },
+  "jenkins": {
+    "number": 4,
+    "result": "SUCCESS",
+    "building": false,
+    "duration": 16287,
+    "url": "http://127.0.0.1:8081/job/NovaServicios/4/"
+  },
+  "capturas": [
+    {
+      "archivo": "01_ingreso.jpg",
+      "fecha_local": "2026-11-30",
+      "titulo": "Ingreso al sistema",
+      "sha256": "ffb38f4bb1ef8a1f56654c7128ca60c6979593beac131240193287ae128b9f74"
+    },
+    {
+      "archivo": "02_segundo_factor.jpg",
+      "fecha_local": "2026-12-01",
+      "titulo": "Verificación del segundo factor",
+      "sha256": "200e33c87aeab3640aa5acb18bb2d7a0dc1efd95d861ee1d6511e7d6a924a84b"
+    },
+    {
+      "archivo": "03_tablero.jpg",
+      "fecha_local": "2026-11-30",
+      "titulo": "Tablero estratégico",
+      "sha256": "7252c4f05e05884a86c2301b2f67d714944e8a6c6638207e8582f040598fc014"
+    },
+    {
+      "archivo": "04_vista_lista.jpg",
+      "fecha_local": "2026-11-30",
+      "titulo": "Vista de lista del seguimiento",
+      "sha256": "272372f31c4194695b0a1c0984b155178fac1cf6f391342b22a336a13048386d"
+    },
+    {
+      "archivo": "05_areas.jpg",
+      "fecha_local": "2026-12-01",
+      "titulo": "Gestión de áreas",
+      "sha256": "bb9e3296b7c30bc90745e146a904cacc821528dce080ba37d0dd09d98ef4297e"
+    },
+    {
+      "archivo": "06_planes.jpg",
+      "fecha_local": "2026-12-01",
+      "titulo": "Planes estratégicos",
+      "sha256": "58cc6291f1f4d0fd2e5d8966d602429d015c8d19fa4f44ffed616bd6ab7ac7ca"
+    },
+    {
+      "archivo": "07_objetivos.jpg",
+      "fecha_local": "2026-12-01",
+      "titulo": "Objetivos",
+      "sha256": "abe6d902af5c1845a93eae70fb6317ccb282c81fd27b9a6a405f935e646c9c64"
+    },
+    {
+      "archivo": "08_indicadores.jpg",
+      "fecha_local": "2026-12-01",
+      "titulo": "Indicadores",
+      "sha256": "20660fe5108ee8dbe775551590457a9c61a30abb9618a6a6f1e156dcf4afb126"
+    },
+    {
+      "archivo": "09_metas.jpg",
+      "fecha_local": "2026-12-01",
+      "titulo": "Metas",
+      "sha256": "5fb181779905c0d677d3db9473d1fccd7b3043df4f8850ddf445661d8798c679"
+    },
+    {
+      "archivo": "10_mediciones.jpg",
+      "fecha_local": "2026-12-01",
+      "titulo": "Mediciones",
+      "sha256": "9fbb18f1d2decf2f3544a5e988b55ff576c873f6238b7aa9678940dd645e0bf3"
+    },
+    {
+      "archivo": "11_proyectos.jpg",
+      "fecha_local": "2026-12-01",
+      "titulo": "Proyectos",
+      "sha256": "bc0d95495eb3a01ad89aea52ec0271aedd1124b8d12822ed1a75e6be65577a27"
+    },
+    {
+      "archivo": "12_actividades.jpg",
+      "fecha_local": "2026-11-30",
+      "titulo": "Actividades",
+      "sha256": "6ec054436963534cbf701da18260bc7d366889cf06230003599cd792f7f8f5a1"
+    },
+    {
+      "archivo": "13_recursos.jpg",
+      "fecha_local": "2026-12-01",
+      "titulo": "Recursos",
+      "sha256": "6f833f4d6ffc36df7a25e790b38080208c5140a4e1d2f48375fc7d3a7e14bdaf"
+    },
+    {
+      "archivo": "14_asignaciones.jpg",
+      "fecha_local": "2026-12-01",
+      "titulo": "Asignación de recursos",
+      "sha256": "d9fa9d1347aaaaaef8090b9c2f5e9a021597b90617d54a5d6f9fc8ad513d0f66"
+    },
+    {
+      "archivo": "15_reportes.jpg",
+      "fecha_local": "2026-11-30",
+      "titulo": "Reportes de seguimiento",
+      "sha256": "9f62057ff70a8c8a7794ac5514c7d23047136b0f9dfa6037998b32cb21ffc36d"
+    },
+    {
+      "archivo": "16_usuarios.jpg",
+      "fecha_local": "2026-12-01",
+      "titulo": "Usuarios y roles",
+      "sha256": "02c41737e063a9ea299a45a948d02340ecacc468c04357fe5f6e1f5fd3fe1574"
+    },
+    {
+      "archivo": "17_bitacora.jpg",
+      "fecha_local": "2026-12-01",
+      "titulo": "Bitácora de transacciones",
+      "sha256": "56f16ed06c4d3c08ecd3cbbab999870cd5c07670a67db7e0f2b1997fcf73d1b6"
+    },
+    {
+      "archivo": "18_seguridad.jpg",
+      "fecha_local": "2026-11-30",
+      "titulo": "Reglas visibles de contraseña",
+      "sha256": "eb575d51b1cb1aeea21f52924255c5e4f4857da7075cfcca949b34e01496146e"
+    },
+    {
+      "archivo": "19_actividad_guardada.jpg",
+      "fecha_local": "2026-11-30",
+      "titulo": "Actividad guardada con avance de 50",
+      "sha256": "3597d0caf8c9ca31b0e9545e0b9c21f29e974c7c9ec200e80ccf9cb7c8b8ab1e"
+    },
+    {
+      "archivo": "20_bitacora_actualizacion.jpg",
+      "fecha_local": "2026-12-01",
+      "titulo": "Registro de la actualización en bitácora",
+      "sha256": "56f16ed06c4d3c08ecd3cbbab999870cd5c07670a67db7e0f2b1997fcf73d1b6"
+    },
+    {
+      "archivo": "21_rol_colaborador.jpg",
+      "fecha_local": "2026-11-30",
+      "titulo": "Alcance del colaborador",
+      "sha256": "4cfe801ae56a47c3b15d862e5b886031f3caaac44cae1ecc0db5c4c7790d54ba"
+    },
+    {
+      "archivo": "22_edicion_limitada.jpg",
+      "fecha_local": "2026-11-30",
+      "titulo": "Formulario limitado al avance",
+      "sha256": "3f7a640e76cf6fa31402534fef2626608ffb0e541ce78fa74662533d545b235e"
+    },
+    {
+      "archivo": "23_acceso_denegado.jpg",
+      "fecha_local": "2026-11-30",
+      "titulo": "Acceso a usuarios rechazado",
+      "sha256": "cc52a6b777bf8d4d1c5243280b3746b3a7d7e11c67f7c7f56388e6343e452588"
+    },
+    {
+      "archivo": "24_jenkins_exito.jpg",
+      "fecha_local": "2026-12-01",
+      "titulo": "Ejecución satisfactoria de Jenkins",
+      "sha256": "ae54a74b93e3e2790521d6decde01b314930b69f60f5d8812b81094c005a6ad1"
+    },
+    {
+      "archivo": "25_jenkins_consola.jpg",
+      "fecha_local": "2026-11-30",
+      "titulo": "Consola de integración continua",
+      "sha256": "8a669ad42cf22dacc710839affe79d5340978fb27f5707ada8815a8c46b39508"
+    },
+    {
+      "archivo": "26_docker.png",
+      "fecha_local": "2026-11-30",
+      "titulo": "Servicios del proyecto en Docker Desktop",
+      "sha256": "9b8e1bb0f94d6076b6ba3a09a7fb18dafd85d032e26007d0c6a9c5a2ea3aa140"
+    },
+    {
+      "archivo": "27_pruebas_automatizadas.jpg",
+      "fecha_local": "2026-11-30",
+      "titulo": "Resultado de las 42 pruebas automatizadas",
+      "sha256": "568a1302d07b08d1b92f93735217fc0628d894f2fd39e3ed1e1f8de16c7e1ac2"
+    },
+    {
+      "archivo": "28_depurador.png",
+      "fecha_local": "2026-11-30",
+      "titulo": "Inspección del avance 125 en el depurador",
+      "sha256": "10b212b1e8a2f4696815ecdd455ac8b9e7a7b72409ffba3b69fa14900558325a"
+    },
+    {
+      "archivo": "29_depuracion_resultado.png",
+      "fecha_local": "2026-11-30",
+      "titulo": "Rechazo del valor y conservación del dato",
+      "sha256": "171ce373070a26cfee10489191a3f32d75b735d241e46e9caf5ea4eb59759033"
+    }
+  ],
+  "depuracion": "pdb dentro de la terminal integrada de VS Code; avance 125 rechazado; dato persistido sin cambios."
+}

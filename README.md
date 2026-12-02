@@ -90,7 +90,7 @@ En VS Code, selecciona `.venv` y **Verificar validación con depurador**. F5 det
 - `docs/TAREAS.md`: organización y pendientes del estudiante.
 - Presentación editable: entregada en el chat; se puede exportar a PowerPoint desde su visor.
 
-El repositorio Git es local; no se ha publicado en una cuenta de GitHub. Si el profesor exige una URL, publica una copia limpia sin archivos privados.
+El repositorio está publicado de forma privada en https://github.com/jobbarboza688-create/novaservicios. Para revisarlo, el profesor necesita acceso autorizado. El informe APA 7 incorpora 29 capturas actuales del 30/11 y 01/12/2026 en el Apéndice F.
 
 ## Límites
 

@@ -19,7 +19,8 @@
 - El estudiante añade su portada.
 - Configurar el autenticador del teléfono en el primer ingreso de cada cuenta que se vaya a demostrar.
 - Practicar el recorrido del manual y revisar el informe.
-- Publicar el repositorio en la cuenta de GitHub del estudiante si el profesor exige una URL; la entrega incluye repositorio Git local.
+- [x] Publicar el repositorio privado en GitHub: jobbarboza688-create/novaservicios.
+- [x] Incorporar 29 capturas actuales y repetir 42 pruebas en Docker y Jenkins (30/11/2026).
 
 ## Mejoras fuera del alcance académico local
 - Despliegue con HTTPS, servidor de producción y base de datos multiusuario.
