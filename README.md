@@ -6,9 +6,9 @@ Proyecto académico individual en Python y Django para una empresa ficticia.
 
 Repositorio privado: https://github.com/jobbarboza688-create/novaservicios
 
-El informe unificado actualizado según las indicaciones del profesor y la guía APA 7 está en `entregables/NovaServicios_Informe_final_APA7.docx`. Incluye los tres módulos principales seleccionados, los 42 casos automatizados, diagramas, evidencias y manuales.
 
-Para compartir el proyecto con el profesor, concede acceso a su cuenta de GitHub. La copia publicada no incluye contraseñas, bases de datos ni claves de la instalación local.
+
+
 
 ## Abrir la copia preparada del Escritorio
 
@@ -18,12 +18,9 @@ Para compartir el proyecto con el profesor, concede acceso a su cuenta de GitHub
 4. En el primer ingreso escanea el QR con tu autenticador TOTP, confirma el código y guarda los códigos de recuperación.
 5. Para cerrar el servidor, presiona Ctrl+C en su ventana.
 
-El Word de accesos es privado y está excluido de Git y del paquete académico. No contiene secretos TOTP. Las cuentas son admin, responsable, colaborador y comercial. Las contraseñas se generaron aleatoriamente.
 
-## Instalación desde el repositorio limpio
 
-Requiere Python compatible con Django 5.2; verificado con Python 3.14.6 en Windows. Ejecuta **INSTALAR.cmd**. Para una base nueva sin usuarios:
-
+#
 ```powershell
 .\.venv\Scripts\python.exe manage.py demo
 ```
