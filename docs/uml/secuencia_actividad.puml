@@ -1,28 +1,21 @@
 @startuml
+!pragma layout smetana
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName Arial
-actor Colaborador
-boundary Formulario
-control "Vista y permisos" as Vista
-entity "Actividad y validaciones" as Model
-database "SQLite" as DB
-Colaborador -> Formulario: Editar actividad asignada
-Formulario -> Vista: POST avance con CSRF
-Vista -> Vista: Validar sesión y 2FA
-Vista -> DB: Consultar actividad dentro de su alcance
-alt No asignada o sin permiso
- Vista --> Formulario: Rechazar 403 o 404
-else Permitida
- Vista -> Model: Validar avance de 0 a 100
- alt Inválido
-  Model --> Formulario: Mostrar error sin guardar
- else Válido
-  group Transacción atómica
-   Model -> DB: Guardar avance
-   Vista -> DB: Registrar operación en bitácora
-  end
-  Vista --> Formulario: Confirmar registro guardado
- end
+skinparam defaultFontSize 18
+skinparam dpi 150
+hide footbox
+actor Colaborador as C
+participant NovaServicios as S
+database "Base de datos" as D
+C -> S: 1. Enviar avance de actividad
+S -> S: 2. Verificar sesión, 2FA y asignación
+S -> S: 3. Validar avance entre 0 y 100
+alt Acceso y avance válidos
+ S -> D: 4. Guardar avance y bitácora\nen una transacción
+ S --> C: 5. Confirmar cambio
+else Sin permiso o avance inválido
+ S --> C: Rechazar sin guardar
 end
 @enduml

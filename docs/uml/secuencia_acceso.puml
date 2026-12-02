@@ -1,34 +1,23 @@
 @startuml
+!pragma layout smetana
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam dpi 150
+hide footbox
 actor Usuario
-boundary "Formulario web" as Web
-control "Autenticación" as Auth
-database "Base de datos" as DB
-participant "django otp" as OTP
-Usuario -> Web: Usuario y contraseña
-Web -> Auth: POST ingresar con CSRF
-Auth -> DB: Consultar intentos y usuario
-alt Credenciales inválidas o límite alcanzado
- Auth --> Web: Rechazar acceso
-else Credenciales válidas
- Auth -> DB: Obtener o crear dispositivo TOTP
- Auth --> Web: Sesión pendiente de 5 minutos
- opt Primer ingreso
-  Web --> Usuario: QR para configurar autenticador
- end
- Usuario -> Web: Código de seis dígitos
- Web -> Auth: POST verificar con CSRF
- Auth -> OTP: Verificar token y evitar repetición
- OTP -> DB: Actualizar contador temporal
- alt Código aceptado
-  Auth -> DB: Registrar acceso en bitácora
-  Auth --> Web: Sesión autenticada y verificada
-  Web --> Usuario: Mostrar resumen permitido
- else Código inválido
-  Auth -> DB: Registrar intento rechazado
-  Auth --> Web: Mantener acceso bloqueado
- end
+participant NovaServicios as S
+database "Base de datos" as D
+Usuario -> S: 1. Usuario y contraseña
+S -> D: 2. Comprobar credenciales e intentos
+S --> Usuario: 3. Solicitar código 2FA si son válidas
+Usuario -> S: 4. Enviar código del autenticador
+S -> S: 5. Validar código y evitar reutilización
+alt Código válido
+ S -> D: Registrar acceso en bitácora
+ S --> Usuario: Mostrar tablero permitido
+else Código inválido
+ S --> Usuario: Rechazar acceso
 end
 @enduml

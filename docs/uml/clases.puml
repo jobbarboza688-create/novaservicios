@@ -2,73 +2,30 @@
 !pragma layout smetana
 skinparam monochrome true
 skinparam shadowing false
-skinparam classAttributeIconSize 0
 skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam dpi 150
 hide methods
-class Plan {
- nombre: texto
- inicio: fecha
- fin: fecha
-}
-class Area {
- nombre: texto
- responsable: Usuario [0..1]
-}
-class Objetivo {
- nombre: texto
- descripcion: texto
-}
-class Indicador {
- nombre: texto
- unidad: texto
- formula: texto
- frecuencia: texto
- sentido: aumentar o reducir
-}
-class Meta {
- fecha: fecha
- valor: decimal
-}
-class Medicion {
- fecha: fecha
- valor: decimal
- observaciones: texto
-}
-class Proyecto {
- nombre: texto
- inicio: fecha
- fin: fecha
- presupuesto: decimal
- responsable: Usuario
-}
-class Actividad {
- nombre: texto
- inicio: fecha
- fin: fecha
- avance: entero 0 a 100
- responsable: Usuario
-}
-class Recurso {
- nombre: texto
- tipo: texto
- unidad: texto
-}
-class Asignacion {
- cantidad: decimal positivo
-}
-Plan "1" -- "0..*" Objetivo
-Area "1" -- "0..*" Objetivo
-Objetivo "1" -- "0..*" Indicador
-Objetivo "1" -- "0..*" Proyecto
-Indicador "1" -- "0..*" Meta
-Indicador "1" -- "0..*" Medicion
-Proyecto "1" -- "0..*" Actividad
-Proyecto "1" -- "0..*" Asignacion
-Recurso "1" -- "0..*" Asignacion
-note bottom of Meta
-Única por indicador y fecha
-end note
-note bottom of Medicion
-Única por indicador y fecha
-end note
+hide attributes
+hide circle
+top to bottom direction
+class Plan
+class Área
+class Objetivo
+class Indicador
+class Meta
+class Medición
+class Proyecto
+class Actividad
+class Recurso
+class Asignación
+Plan -- Objetivo
+Área -- Objetivo
+Objetivo -- Indicador
+Objetivo -- Proyecto
+Indicador -- Meta
+Indicador -- Medición
+Proyecto -- Actividad
+Proyecto -- Asignación
+Recurso -- Asignación
 @enduml
